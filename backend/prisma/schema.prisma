@@ -82,6 +82,13 @@ enum NotificationType {
   SYSTEM
 }
 
+enum RiderApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+
 // ========================================
 // USER
 // ========================================
@@ -107,6 +114,7 @@ model User {
   orders        Order[]
   reviews       Review[]
   notifications Notification[]
+  reviewedRiderApplications RiderApplication[] @relation("RiderApplicationReviewer")
 
   @@index([role])
   @@index([status])
@@ -429,6 +437,52 @@ model Delivery {
   @@index([createdAt])
   @@map("deliveries")
 }
+
+// ========================================
+// RIDER APPLICATION
+// ========================================
+
+model RiderApplication {
+  id String @id @default(uuid())
+
+  // Applicant information
+  firstName String
+  lastName  String
+  phone     String
+  email     String?
+
+  // Vehicle information
+  vehicleType        VehicleType @default(BICYCLE)
+  vehicleDescription String?
+
+  // Documents
+  profileImageUrl       String?
+  identityDocumentUrl   String
+  licenseDocumentUrl    String?
+  vehicleDocumentUrl    String?
+
+  // Application review
+  status         RiderApplicationStatus @default(PENDING)
+  reviewedById   String?
+  reviewedBy     User? @relation(
+    "RiderApplicationReviewer",
+    fields: [reviewedById],
+    references: [id],
+    onDelete: SetNull
+  )
+  reviewedAt     DateTime?
+  rejectionReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([phone])
+  @@index([status])
+  @@index([reviewedById])
+  @@index([createdAt])
+  @@map("rider_applications")
+}
+
 
 // ========================================
 // PAYMENT
