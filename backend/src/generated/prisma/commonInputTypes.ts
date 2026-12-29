@@ -348,6 +348,23 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumRiderApplicationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RiderApplicationStatus | Prisma.EnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RiderApplicationStatus[] | Prisma.ListEnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RiderApplicationStatus[] | Prisma.ListEnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRiderApplicationStatusFilter<$PrismaModel> | $Enums.RiderApplicationStatus
+}
+
+export type EnumRiderApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RiderApplicationStatus | Prisma.EnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RiderApplicationStatus[] | Prisma.ListEnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RiderApplicationStatus[] | Prisma.ListEnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRiderApplicationStatusWithAggregatesFilter<$PrismaModel> | $Enums.RiderApplicationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRiderApplicationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRiderApplicationStatusFilter<$PrismaModel>
+}
+
 export type EnumPaymentMethodFilter<$PrismaModel = never> = {
   equals?: $Enums.PaymentMethod | Prisma.EnumPaymentMethodFieldRefInput<$PrismaModel>
   in?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel>
@@ -727,6 +744,23 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumRiderApplicationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RiderApplicationStatus | Prisma.EnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RiderApplicationStatus[] | Prisma.ListEnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RiderApplicationStatus[] | Prisma.ListEnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRiderApplicationStatusFilter<$PrismaModel> | $Enums.RiderApplicationStatus
+}
+
+export type NestedEnumRiderApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RiderApplicationStatus | Prisma.EnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RiderApplicationStatus[] | Prisma.ListEnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RiderApplicationStatus[] | Prisma.ListEnumRiderApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRiderApplicationStatusWithAggregatesFilter<$PrismaModel> | $Enums.RiderApplicationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRiderApplicationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRiderApplicationStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumPaymentMethodFilter<$PrismaModel = never> = {

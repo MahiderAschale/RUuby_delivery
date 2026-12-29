@@ -62,6 +62,7 @@ export const ModelName = {
   OrderItem: 'OrderItem',
   Rider: 'Rider',
   Delivery: 'Delivery',
+  RiderApplication: 'RiderApplication',
   Payment: 'Payment',
   Review: 'Review',
   Notification: 'Notification'
@@ -264,6 +265,29 @@ export const DeliveryScalarFieldEnum = {
 } as const
 
 export type DeliveryScalarFieldEnum = (typeof DeliveryScalarFieldEnum)[keyof typeof DeliveryScalarFieldEnum]
+
+
+export const RiderApplicationScalarFieldEnum = {
+  id: 'id',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  phone: 'phone',
+  email: 'email',
+  vehicleType: 'vehicleType',
+  vehicleDescription: 'vehicleDescription',
+  profileImageUrl: 'profileImageUrl',
+  identityDocumentUrl: 'identityDocumentUrl',
+  licenseDocumentUrl: 'licenseDocumentUrl',
+  vehicleDocumentUrl: 'vehicleDocumentUrl',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RiderApplicationScalarFieldEnum = (typeof RiderApplicationScalarFieldEnum)[keyof typeof RiderApplicationScalarFieldEnum]
 
 
 export const PaymentScalarFieldEnum = {

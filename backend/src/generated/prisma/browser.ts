@@ -73,6 +73,11 @@ export type Rider = Prisma.RiderModel
  */
 export type Delivery = Prisma.DeliveryModel
 /**
+ * Model RiderApplication
+ * 
+ */
+export type RiderApplication = Prisma.RiderApplicationModel
+/**
  * Model Payment
  * 
  */

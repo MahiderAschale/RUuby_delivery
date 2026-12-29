@@ -88,7 +88,6 @@ enum RiderApplicationStatus {
   REJECTED
 }
 
-
 // ========================================
 // USER
 // ========================================
@@ -107,13 +106,13 @@ model User {
   updatedAt DateTime @updatedAt
 
   // Relations
-  addresses     Address[]
-  restaurants   Restaurant[]
-  rider         Rider?
-  cart          Cart?
-  orders        Order[]
-  reviews       Review[]
-  notifications Notification[]
+  addresses                 Address[]
+  restaurants               Restaurant[]
+  rider                     Rider?
+  cart                      Cart?
+  orders                    Order[]
+  reviews                   Review[]
+  notifications             Notification[]
   reviewedRiderApplications RiderApplication[] @relation("RiderApplicationReviewer")
 
   @@index([role])
@@ -456,21 +455,16 @@ model RiderApplication {
   vehicleDescription String?
 
   // Documents
-  profileImageUrl       String?
-  identityDocumentUrl   String
-  licenseDocumentUrl    String?
-  vehicleDocumentUrl    String?
+  profileImageUrl     String?
+  identityDocumentUrl String
+  licenseDocumentUrl  String?
+  vehicleDocumentUrl  String?
 
   // Application review
-  status         RiderApplicationStatus @default(PENDING)
-  reviewedById   String?
-  reviewedBy     User? @relation(
-    "RiderApplicationReviewer",
-    fields: [reviewedById],
-    references: [id],
-    onDelete: SetNull
-  )
-  reviewedAt     DateTime?
+  status          RiderApplicationStatus @default(PENDING)
+  reviewedById    String?
+  reviewedBy      User?                  @relation("RiderApplicationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt      DateTime?
   rejectionReason String?
 
   createdAt DateTime @default(now())
@@ -482,7 +476,6 @@ model RiderApplication {
   @@index([createdAt])
   @@map("rider_applications")
 }
-
 
 // ========================================
 // PAYMENT
@@ -504,8 +497,8 @@ model Payment {
 
   paidAt DateTime?
 
-  refundAmount    Decimal? @db.Decimal(10, 2)
-  refundPenalty   Decimal? @db.Decimal(10, 2)
+  refundAmount    Decimal?  @db.Decimal(10, 2)
+  refundPenalty   Decimal?  @db.Decimal(10, 2)
   refundReference String?
   refundStatus    String?
   refundedAt      DateTime?
