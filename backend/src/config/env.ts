@@ -18,4 +18,13 @@ export const env = {
 
   jwtSecret: getRequiredEnv("JWT_SECRET"),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d" ,
+
+   // Supabase Storage
+   supabaseUrl: getRequiredEnv("SUPABASE_URL"),
+   supabaseServiceRoleKey: getRequiredEnv(
+     "SUPABASE_SERVICE_ROLE_KEY",
+   ),
+   supabaseRiderBucket: getRequiredEnv(
+     "SUPABASE_RIDER_BUCKET",)
+
 } as const;
