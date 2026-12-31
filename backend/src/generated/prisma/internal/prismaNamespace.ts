@@ -409,6 +409,7 @@ export const ModelName = {
   Rider: 'Rider',
   Delivery: 'Delivery',
   RiderApplication: 'RiderApplication',
+  RiderActivationToken: 'RiderActivationToken',
   Payment: 'Payment',
   Review: 'Review',
   Notification: 'Notification'
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "address" | "restaurant" | "menuCategory" | "menuItem" | "cart" | "cartItem" | "order" | "orderItem" | "rider" | "delivery" | "riderApplication" | "payment" | "review" | "notification"
+    modelProps: "user" | "address" | "restaurant" | "menuCategory" | "menuItem" | "cart" | "cartItem" | "order" | "orderItem" | "rider" | "delivery" | "riderApplication" | "riderActivationToken" | "payment" | "review" | "notification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1319,6 +1320,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RiderActivationToken: {
+      payload: Prisma.$RiderActivationTokenPayload<ExtArgs>
+      fields: Prisma.RiderActivationTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RiderActivationTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RiderActivationTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.RiderActivationTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RiderActivationTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>
+        }
+        findMany: {
+          args: Prisma.RiderActivationTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>[]
+        }
+        create: {
+          args: Prisma.RiderActivationTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>
+        }
+        createMany: {
+          args: Prisma.RiderActivationTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RiderActivationTokenCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>[]
+        }
+        delete: {
+          args: Prisma.RiderActivationTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>
+        }
+        update: {
+          args: Prisma.RiderActivationTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.RiderActivationTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RiderActivationTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RiderActivationTokenUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>[]
+        }
+        upsert: {
+          args: Prisma.RiderActivationTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderActivationTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.RiderActivationTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRiderActivationToken>
+        }
+        groupBy: {
+          args: Prisma.RiderActivationTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RiderActivationTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RiderActivationTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RiderActivationTokenCountAggregateOutputType> | number
+        }
+      }
+    }
     Payment: {
       payload: Prisma.$PaymentPayload<ExtArgs>
       fields: Prisma.PaymentFieldRefs
@@ -1786,6 +1861,18 @@ export const RiderApplicationScalarFieldEnum = {
 export type RiderApplicationScalarFieldEnum = (typeof RiderApplicationScalarFieldEnum)[keyof typeof RiderApplicationScalarFieldEnum]
 
 
+export const RiderActivationTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RiderActivationTokenScalarFieldEnum = (typeof RiderActivationTokenScalarFieldEnum)[keyof typeof RiderActivationTokenScalarFieldEnum]
+
+
 export const PaymentScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
@@ -2244,6 +2331,7 @@ export type GlobalOmitConfig = {
   rider?: Prisma.RiderOmit
   delivery?: Prisma.DeliveryOmit
   riderApplication?: Prisma.RiderApplicationOmit
+  riderActivationToken?: Prisma.RiderActivationTokenOmit
   payment?: Prisma.PaymentOmit
   review?: Prisma.ReviewOmit
   notification?: Prisma.NotificationOmit

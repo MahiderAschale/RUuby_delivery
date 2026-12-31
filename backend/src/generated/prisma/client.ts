@@ -102,6 +102,11 @@ export type Delivery = Prisma.DeliveryModel
  */
 export type RiderApplication = Prisma.RiderApplicationModel
 /**
+ * Model RiderActivationToken
+ * 
+ */
+export type RiderActivationToken = Prisma.RiderActivationTokenModel
+/**
  * Model Payment
  * 
  */

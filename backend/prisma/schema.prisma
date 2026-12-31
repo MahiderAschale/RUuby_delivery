@@ -114,6 +114,7 @@ model User {
   reviews                   Review[]
   notifications             Notification[]
   reviewedRiderApplications RiderApplication[] @relation("RiderApplicationReviewer")
+  riderActivationToken RiderActivationToken?
 
   @@index([role])
   @@index([status])
@@ -447,7 +448,7 @@ model RiderApplication {
   // Applicant information
   firstName String
   lastName  String
-  phone     String
+  phone     String @unique
   email     String?
 
   // Vehicle information
@@ -455,7 +456,7 @@ model RiderApplication {
   vehicleDescription String?
 
   // Documents
-  profileImageUrl     String?
+  profileImageUrl     String
   identityDocumentUrl String
   licenseDocumentUrl  String?
   vehicleDocumentUrl  String?
@@ -470,12 +471,33 @@ model RiderApplication {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([phone])
-  @@index([status])
+   @@index([status])
   @@index([reviewedById])
   @@index([createdAt])
   @@map("rider_applications")
 }
+
+
+// ========================================
+// RIDER ACCOUNT ACTIVATION
+// ========================================
+
+model RiderActivationToken {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@map("rider_activation_tokens")
+}
+
+
 
 // ========================================
 // PAYMENT

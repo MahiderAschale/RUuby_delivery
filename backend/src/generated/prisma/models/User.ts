@@ -230,6 +230,7 @@ export type UserWhereInput = {
   reviews?: Prisma.ReviewListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   reviewedRiderApplications?: Prisma.RiderApplicationListRelationFilter
+  riderActivationToken?: Prisma.XOR<Prisma.RiderActivationTokenNullableScalarRelationFilter, Prisma.RiderActivationTokenWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -251,6 +252,7 @@ export type UserOrderByWithRelationInput = {
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   reviewedRiderApplications?: Prisma.RiderApplicationOrderByRelationAggregateInput
+  riderActivationToken?: Prisma.RiderActivationTokenOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -275,6 +277,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   reviews?: Prisma.ReviewListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   reviewedRiderApplications?: Prisma.RiderApplicationListRelationFilter
+  riderActivationToken?: Prisma.XOR<Prisma.RiderActivationTokenNullableScalarRelationFilter, Prisma.RiderActivationTokenWhereInput> | null
 }, "id" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -328,6 +331,7 @@ export type UserCreateInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -349,6 +353,7 @@ export type UserUncheckedCreateInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -370,6 +375,7 @@ export type UserUpdateInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -391,6 +397,7 @@ export type UserUncheckedUpdateInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -587,6 +594,20 @@ export type UserUpdateOneWithoutReviewedRiderApplicationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedRiderApplicationsInput, Prisma.UserUpdateWithoutReviewedRiderApplicationsInput>, Prisma.UserUncheckedUpdateWithoutReviewedRiderApplicationsInput>
 }
 
+export type UserCreateNestedOneWithoutRiderActivationTokenInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRiderActivationTokenInput, Prisma.UserUncheckedCreateWithoutRiderActivationTokenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRiderActivationTokenInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRiderActivationTokenNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRiderActivationTokenInput, Prisma.UserUncheckedCreateWithoutRiderActivationTokenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRiderActivationTokenInput
+  upsert?: Prisma.UserUpsertWithoutRiderActivationTokenInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRiderActivationTokenInput, Prisma.UserUpdateWithoutRiderActivationTokenInput>, Prisma.UserUncheckedUpdateWithoutRiderActivationTokenInput>
+}
+
 export type UserCreateNestedOneWithoutReviewsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsInput
@@ -633,6 +654,7 @@ export type UserCreateWithoutAddressesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAddressesInput = {
@@ -653,6 +675,7 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAddressesInput = {
@@ -689,6 +712,7 @@ export type UserUpdateWithoutAddressesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAddressesInput = {
@@ -709,6 +733,7 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRestaurantsInput = {
@@ -729,6 +754,7 @@ export type UserCreateWithoutRestaurantsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRestaurantsInput = {
@@ -749,6 +775,7 @@ export type UserUncheckedCreateWithoutRestaurantsInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRestaurantsInput = {
@@ -785,6 +812,7 @@ export type UserUpdateWithoutRestaurantsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRestaurantsInput = {
@@ -805,6 +833,7 @@ export type UserUncheckedUpdateWithoutRestaurantsInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCartInput = {
@@ -825,6 +854,7 @@ export type UserCreateWithoutCartInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCartInput = {
@@ -845,6 +875,7 @@ export type UserUncheckedCreateWithoutCartInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCartInput = {
@@ -881,6 +912,7 @@ export type UserUpdateWithoutCartInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCartInput = {
@@ -901,6 +933,7 @@ export type UserUncheckedUpdateWithoutCartInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOrdersInput = {
@@ -921,6 +954,7 @@ export type UserCreateWithoutOrdersInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -941,6 +975,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrdersInput = {
@@ -977,6 +1012,7 @@ export type UserUpdateWithoutOrdersInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -997,6 +1033,7 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRiderInput = {
@@ -1017,6 +1054,7 @@ export type UserCreateWithoutRiderInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRiderInput = {
@@ -1037,6 +1075,7 @@ export type UserUncheckedCreateWithoutRiderInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRiderInput = {
@@ -1073,6 +1112,7 @@ export type UserUpdateWithoutRiderInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRiderInput = {
@@ -1093,6 +1133,7 @@ export type UserUncheckedUpdateWithoutRiderInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReviewedRiderApplicationsInput = {
@@ -1113,6 +1154,7 @@ export type UserCreateWithoutReviewedRiderApplicationsInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedRiderApplicationsInput = {
@@ -1133,6 +1175,7 @@ export type UserUncheckedCreateWithoutReviewedRiderApplicationsInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedRiderApplicationsInput = {
@@ -1169,6 +1212,7 @@ export type UserUpdateWithoutReviewedRiderApplicationsInput = {
   orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedRiderApplicationsInput = {
@@ -1189,6 +1233,107 @@ export type UserUncheckedUpdateWithoutReviewedRiderApplicationsInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRiderActivationTokenInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone: string
+  passwordHash: string
+  role?: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.AddressCreateNestedManyWithoutUserInput
+  restaurants?: Prisma.RestaurantCreateNestedManyWithoutOwnerInput
+  rider?: Prisma.RiderCreateNestedOneWithoutUserInput
+  cart?: Prisma.CartCreateNestedOneWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutRiderActivationTokenInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email?: string | null
+  phone: string
+  passwordHash: string
+  role?: $Enums.Role
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutUserInput
+  restaurants?: Prisma.RestaurantUncheckedCreateNestedManyWithoutOwnerInput
+  rider?: Prisma.RiderUncheckedCreateNestedOneWithoutUserInput
+  cart?: Prisma.CartUncheckedCreateNestedOneWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutRiderActivationTokenInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRiderActivationTokenInput, Prisma.UserUncheckedCreateWithoutRiderActivationTokenInput>
+}
+
+export type UserUpsertWithoutRiderActivationTokenInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRiderActivationTokenInput, Prisma.UserUncheckedUpdateWithoutRiderActivationTokenInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRiderActivationTokenInput, Prisma.UserUncheckedCreateWithoutRiderActivationTokenInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRiderActivationTokenInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRiderActivationTokenInput, Prisma.UserUncheckedUpdateWithoutRiderActivationTokenInput>
+}
+
+export type UserUpdateWithoutRiderActivationTokenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.AddressUpdateManyWithoutUserNestedInput
+  restaurants?: Prisma.RestaurantUpdateManyWithoutOwnerNestedInput
+  rider?: Prisma.RiderUpdateOneWithoutUserNestedInput
+  cart?: Prisma.CartUpdateOneWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRiderActivationTokenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutUserNestedInput
+  restaurants?: Prisma.RestaurantUncheckedUpdateManyWithoutOwnerNestedInput
+  rider?: Prisma.RiderUncheckedUpdateOneWithoutUserNestedInput
+  cart?: Prisma.CartUncheckedUpdateOneWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutReviewsInput = {
@@ -1209,6 +1354,7 @@ export type UserCreateWithoutReviewsInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewsInput = {
@@ -1229,6 +1375,7 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewsInput = {
@@ -1265,6 +1412,7 @@ export type UserUpdateWithoutReviewsInput = {
   orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewsInput = {
@@ -1285,6 +1433,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1305,6 +1454,7 @@ export type UserCreateWithoutNotificationsInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
   reviewedRiderApplications?: Prisma.RiderApplicationCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -1325,6 +1475,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1361,6 +1512,7 @@ export type UserUpdateWithoutNotificationsInput = {
   orders?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -1381,6 +1533,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
   reviewedRiderApplications?: Prisma.RiderApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+  riderActivationToken?: Prisma.RiderActivationTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -1478,6 +1631,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   reviewedRiderApplications?: boolean | Prisma.User$reviewedRiderApplicationsArgs<ExtArgs>
+  riderActivationToken?: boolean | Prisma.User$riderActivationTokenArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1530,6 +1684,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   reviewedRiderApplications?: boolean | Prisma.User$reviewedRiderApplicationsArgs<ExtArgs>
+  riderActivationToken?: boolean | Prisma.User$riderActivationTokenArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1546,6 +1701,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     reviewedRiderApplications: Prisma.$RiderApplicationPayload<ExtArgs>[]
+    riderActivationToken: Prisma.$RiderActivationTokenPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1960,6 +2116,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   reviews<T extends Prisma.User$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedRiderApplications<T extends Prisma.User$reviewedRiderApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedRiderApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RiderApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  riderActivationToken<T extends Prisma.User$riderActivationTokenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$riderActivationTokenArgs<ExtArgs>>): Prisma.Prisma__RiderActivationTokenClient<runtime.Types.Result.GetResult<Prisma.$RiderActivationTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2571,6 +2728,25 @@ export type User$reviewedRiderApplicationsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.RiderApplicationScalarFieldEnum | Prisma.RiderApplicationScalarFieldEnum[]
+}
+
+/**
+ * User.riderActivationToken
+ */
+export type User$riderActivationTokenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RiderActivationToken
+   */
+  select?: Prisma.RiderActivationTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RiderActivationToken
+   */
+  omit?: Prisma.RiderActivationTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RiderActivationTokenInclude<ExtArgs> | null
+  where?: Prisma.RiderActivationTokenWhereInput
 }
 
 /**

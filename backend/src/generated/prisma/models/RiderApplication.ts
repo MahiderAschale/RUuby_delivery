@@ -227,7 +227,7 @@ export type RiderApplicationGroupByOutputType = {
   email: string | null
   vehicleType: $Enums.VehicleType
   vehicleDescription: string | null
-  profileImageUrl: string | null
+  profileImageUrl: string
   identityDocumentUrl: string
   licenseDocumentUrl: string | null
   vehicleDocumentUrl: string | null
@@ -268,7 +268,7 @@ export type RiderApplicationWhereInput = {
   email?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
   vehicleType?: Prisma.EnumVehicleTypeFilter<"RiderApplication"> | $Enums.VehicleType
   vehicleDescription?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
-  profileImageUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
+  profileImageUrl?: Prisma.StringFilter<"RiderApplication"> | string
   identityDocumentUrl?: Prisma.StringFilter<"RiderApplication"> | string
   licenseDocumentUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
   vehicleDocumentUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
@@ -289,7 +289,7 @@ export type RiderApplicationOrderByWithRelationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   vehicleType?: Prisma.SortOrder
   vehicleDescription?: Prisma.SortOrderInput | Prisma.SortOrder
-  profileImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageUrl?: Prisma.SortOrder
   identityDocumentUrl?: Prisma.SortOrder
   licenseDocumentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   vehicleDocumentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -304,16 +304,16 @@ export type RiderApplicationOrderByWithRelationInput = {
 
 export type RiderApplicationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  phone?: string
   AND?: Prisma.RiderApplicationWhereInput | Prisma.RiderApplicationWhereInput[]
   OR?: Prisma.RiderApplicationWhereInput[]
   NOT?: Prisma.RiderApplicationWhereInput | Prisma.RiderApplicationWhereInput[]
   firstName?: Prisma.StringFilter<"RiderApplication"> | string
   lastName?: Prisma.StringFilter<"RiderApplication"> | string
-  phone?: Prisma.StringFilter<"RiderApplication"> | string
   email?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
   vehicleType?: Prisma.EnumVehicleTypeFilter<"RiderApplication"> | $Enums.VehicleType
   vehicleDescription?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
-  profileImageUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
+  profileImageUrl?: Prisma.StringFilter<"RiderApplication"> | string
   identityDocumentUrl?: Prisma.StringFilter<"RiderApplication"> | string
   licenseDocumentUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
   vehicleDocumentUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
@@ -324,7 +324,7 @@ export type RiderApplicationWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"RiderApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RiderApplication"> | Date | string
   reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id">
+}, "id" | "phone">
 
 export type RiderApplicationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -334,7 +334,7 @@ export type RiderApplicationOrderByWithAggregationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   vehicleType?: Prisma.SortOrder
   vehicleDescription?: Prisma.SortOrderInput | Prisma.SortOrder
-  profileImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageUrl?: Prisma.SortOrder
   identityDocumentUrl?: Prisma.SortOrder
   licenseDocumentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   vehicleDocumentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -360,7 +360,7 @@ export type RiderApplicationScalarWhereWithAggregatesInput = {
   email?: Prisma.StringNullableWithAggregatesFilter<"RiderApplication"> | string | null
   vehicleType?: Prisma.EnumVehicleTypeWithAggregatesFilter<"RiderApplication"> | $Enums.VehicleType
   vehicleDescription?: Prisma.StringNullableWithAggregatesFilter<"RiderApplication"> | string | null
-  profileImageUrl?: Prisma.StringNullableWithAggregatesFilter<"RiderApplication"> | string | null
+  profileImageUrl?: Prisma.StringWithAggregatesFilter<"RiderApplication"> | string
   identityDocumentUrl?: Prisma.StringWithAggregatesFilter<"RiderApplication"> | string
   licenseDocumentUrl?: Prisma.StringNullableWithAggregatesFilter<"RiderApplication"> | string | null
   vehicleDocumentUrl?: Prisma.StringNullableWithAggregatesFilter<"RiderApplication"> | string | null
@@ -380,7 +380,7 @@ export type RiderApplicationCreateInput = {
   email?: string | null
   vehicleType?: $Enums.VehicleType
   vehicleDescription?: string | null
-  profileImageUrl?: string | null
+  profileImageUrl: string
   identityDocumentUrl: string
   licenseDocumentUrl?: string | null
   vehicleDocumentUrl?: string | null
@@ -400,7 +400,7 @@ export type RiderApplicationUncheckedCreateInput = {
   email?: string | null
   vehicleType?: $Enums.VehicleType
   vehicleDescription?: string | null
-  profileImageUrl?: string | null
+  profileImageUrl: string
   identityDocumentUrl: string
   licenseDocumentUrl?: string | null
   vehicleDocumentUrl?: string | null
@@ -420,7 +420,7 @@ export type RiderApplicationUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.EnumVehicleTypeFieldUpdateOperationsInput | $Enums.VehicleType
   vehicleDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   identityDocumentUrl?: Prisma.StringFieldUpdateOperationsInput | string
   licenseDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -440,7 +440,7 @@ export type RiderApplicationUncheckedUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.EnumVehicleTypeFieldUpdateOperationsInput | $Enums.VehicleType
   vehicleDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   identityDocumentUrl?: Prisma.StringFieldUpdateOperationsInput | string
   licenseDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -460,7 +460,7 @@ export type RiderApplicationCreateManyInput = {
   email?: string | null
   vehicleType?: $Enums.VehicleType
   vehicleDescription?: string | null
-  profileImageUrl?: string | null
+  profileImageUrl: string
   identityDocumentUrl: string
   licenseDocumentUrl?: string | null
   vehicleDocumentUrl?: string | null
@@ -480,7 +480,7 @@ export type RiderApplicationUpdateManyMutationInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.EnumVehicleTypeFieldUpdateOperationsInput | $Enums.VehicleType
   vehicleDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   identityDocumentUrl?: Prisma.StringFieldUpdateOperationsInput | string
   licenseDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -499,7 +499,7 @@ export type RiderApplicationUncheckedUpdateManyInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.EnumVehicleTypeFieldUpdateOperationsInput | $Enums.VehicleType
   vehicleDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   identityDocumentUrl?: Prisma.StringFieldUpdateOperationsInput | string
   licenseDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -635,7 +635,7 @@ export type RiderApplicationCreateWithoutReviewedByInput = {
   email?: string | null
   vehicleType?: $Enums.VehicleType
   vehicleDescription?: string | null
-  profileImageUrl?: string | null
+  profileImageUrl: string
   identityDocumentUrl: string
   licenseDocumentUrl?: string | null
   vehicleDocumentUrl?: string | null
@@ -654,7 +654,7 @@ export type RiderApplicationUncheckedCreateWithoutReviewedByInput = {
   email?: string | null
   vehicleType?: $Enums.VehicleType
   vehicleDescription?: string | null
-  profileImageUrl?: string | null
+  profileImageUrl: string
   identityDocumentUrl: string
   licenseDocumentUrl?: string | null
   vehicleDocumentUrl?: string | null
@@ -702,7 +702,7 @@ export type RiderApplicationScalarWhereInput = {
   email?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
   vehicleType?: Prisma.EnumVehicleTypeFilter<"RiderApplication"> | $Enums.VehicleType
   vehicleDescription?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
-  profileImageUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
+  profileImageUrl?: Prisma.StringFilter<"RiderApplication"> | string
   identityDocumentUrl?: Prisma.StringFilter<"RiderApplication"> | string
   licenseDocumentUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
   vehicleDocumentUrl?: Prisma.StringNullableFilter<"RiderApplication"> | string | null
@@ -722,7 +722,7 @@ export type RiderApplicationCreateManyReviewedByInput = {
   email?: string | null
   vehicleType?: $Enums.VehicleType
   vehicleDescription?: string | null
-  profileImageUrl?: string | null
+  profileImageUrl: string
   identityDocumentUrl: string
   licenseDocumentUrl?: string | null
   vehicleDocumentUrl?: string | null
@@ -741,7 +741,7 @@ export type RiderApplicationUpdateWithoutReviewedByInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.EnumVehicleTypeFieldUpdateOperationsInput | $Enums.VehicleType
   vehicleDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   identityDocumentUrl?: Prisma.StringFieldUpdateOperationsInput | string
   licenseDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -760,7 +760,7 @@ export type RiderApplicationUncheckedUpdateWithoutReviewedByInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.EnumVehicleTypeFieldUpdateOperationsInput | $Enums.VehicleType
   vehicleDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   identityDocumentUrl?: Prisma.StringFieldUpdateOperationsInput | string
   licenseDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -779,7 +779,7 @@ export type RiderApplicationUncheckedUpdateManyWithoutReviewedByInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.EnumVehicleTypeFieldUpdateOperationsInput | $Enums.VehicleType
   vehicleDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   identityDocumentUrl?: Prisma.StringFieldUpdateOperationsInput | string
   licenseDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleDocumentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -899,7 +899,7 @@ export type $RiderApplicationPayload<ExtArgs extends runtime.Types.Extensions.In
     email: string | null
     vehicleType: $Enums.VehicleType
     vehicleDescription: string | null
-    profileImageUrl: string | null
+    profileImageUrl: string
     identityDocumentUrl: string
     licenseDocumentUrl: string | null
     vehicleDocumentUrl: string | null

@@ -63,6 +63,7 @@ export const ModelName = {
   Rider: 'Rider',
   Delivery: 'Delivery',
   RiderApplication: 'RiderApplication',
+  RiderActivationToken: 'RiderActivationToken',
   Payment: 'Payment',
   Review: 'Review',
   Notification: 'Notification'
@@ -288,6 +289,18 @@ export const RiderApplicationScalarFieldEnum = {
 } as const
 
 export type RiderApplicationScalarFieldEnum = (typeof RiderApplicationScalarFieldEnum)[keyof typeof RiderApplicationScalarFieldEnum]
+
+
+export const RiderActivationTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RiderActivationTokenScalarFieldEnum = (typeof RiderActivationTokenScalarFieldEnum)[keyof typeof RiderActivationTokenScalarFieldEnum]
 
 
 export const PaymentScalarFieldEnum = {
