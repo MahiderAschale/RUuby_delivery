@@ -16,6 +16,7 @@ import orderRoutes from "./routes/order.routes.js";
 import riderRoutes from "./routes/rider.routes.js";
 import deliveryRoutes from "./routes/delivery.routes.js";
 import riderApplicationRoutes from "./routes/rider-application.routes.js";
+import adminRiderApplicationRoutes from "./routes/admin-rider-application.routes.js";
 
 const app = express();
 
@@ -41,5 +42,6 @@ app.use("/api/v1/orders", orderRoutes, );
 app.use("/api/v1/riders", riderRoutes,);
 app.use("/api/v1/deliveries",deliveryRoutes,);
 app.use("/api/v1/rider-applications", riderApplicationRoutes);
+app.use("/api/v1/admin/rider-applications",adminRiderApplicationRoutes,);
 
 export default app;
