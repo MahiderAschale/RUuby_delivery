@@ -5,6 +5,9 @@ import {
   uploadRiderDocument,
   type RiderDocumentType,
 } from "./rider-document.service.js";
+import supabase from "../config/supabase.js";
+import { env } from "../config/env.js";
+
 
 interface CreateRiderApplicationData {
   firstName: string;
@@ -140,24 +143,45 @@ export const createRiderApplication = async (
 
     return application;
   } catch (error) {
-    // 7. Clean up uploaded files if application creation fails.
-    if (uploadedPaths.length > 0) {
-      const { error: cleanupError } = await import(
-        "../config/supabase.js"
-      ).then(({ default: supabase }) =>
-        supabase.storage
-          .from("Rider-document")
-          .remove(uploadedPaths),
+  // Clean up uploaded files if application creation fails.
+if (uploadedPaths.length > 0) {
+  const profilePaths = uploadedPaths.filter((path) =>
+    path.includes("/profile-"),
+  );
+
+  const documentPaths = uploadedPaths.filter(
+    (path) => !path.includes("/profile-"),
+  );
+
+  if (profilePaths.length > 0) {
+    const { error: profileCleanupError } =
+      await supabase.storage
+        .from("rider-profiles")
+        .remove(profilePaths);
+
+    if (profileCleanupError) {
+      console.error(
+        "Failed to clean up profile images:",
+        profileCleanupError.message,
       );
-
-      if (cleanupError) {
-        console.error(
-          "Failed to clean up rider application files:",
-          cleanupError.message,
-        );
-      }
     }
+  }
 
-    throw error;
+  if (documentPaths.length > 0) {
+    const { error: documentCleanupError } =
+      await supabase.storage
+        .from(env.supabaseRiderBucket)
+        .remove(documentPaths);
+
+    if (documentCleanupError) {
+      console.error(
+        "Failed to clean up rider documents:",
+        documentCleanupError.message,
+      );
+    }
+  }
+}
+
+throw error;  
   }
 };

@@ -12,7 +12,7 @@ const ALLOWED_FILE_TYPES = [
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
 export type RiderDocumentType =
-| "profile"
+  | "profile"
   | "identity"
   | "license"
   | "vehicle";
@@ -40,6 +40,13 @@ export const uploadRiderDocument = async ({
     throw new Error("Document must not exceed 5 MB");
   }
 
+  if (
+    documentType === "profile" &&
+    mimeType === "application/pdf"
+  ) {
+    throw new Error("Profile image must be JPG or PNG");
+  }
+
   const extension =
     mimeType === "application/pdf"
       ? "pdf"
@@ -50,8 +57,13 @@ export const uploadRiderDocument = async ({
   const filePath =
     `${applicationFolder}/${documentType}-${randomUUID()}.${extension}`;
 
+  const bucket =
+    documentType === "profile"
+      ? "rider-profiles"
+      : env.supabaseRiderBucket;
+
   const { data, error } = await supabase.storage
-    .from(env.supabaseRiderBucket)
+    .from(bucket)
     .upload(filePath, file, {
       contentType: mimeType,
       upsert: false,
@@ -59,6 +71,14 @@ export const uploadRiderDocument = async ({
 
   if (error) {
     throw new Error(`Document upload failed: ${error.message}`);
+  }
+
+  if (documentType === "profile") {
+    const { data: publicUrlData } = supabase.storage
+      .from(bucket)
+      .getPublicUrl(data.path);
+
+    return publicUrlData.publicUrl;
   }
 
   return data.path;
