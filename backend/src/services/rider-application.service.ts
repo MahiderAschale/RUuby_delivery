@@ -1,78 +1,163 @@
 
 import { randomUUID } from "node:crypto";
-import supabase from "../config/supabase.js";
-import { env } from "../config/env.js";
+import prisma from "../config/database.js";
+import {
+  uploadRiderDocument,
+  type RiderDocumentType,
+} from "./rider-document.service.js";
 
-const ALLOWED_FILE_TYPES = [
-  "application/pdf",
-  "image/jpeg",
-  "image/png",
-];
-
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
-
-export type RiderDocumentType =
-  | "identity"
-  | "license"
-  | "vehicle";
-
-interface UploadRiderDocumentParams {
-  file: Buffer;
-  mimeType: string;
-  fileSize: number;
-  applicationFolder: string;
-  documentType: RiderDocumentType;
+interface CreateRiderApplicationData {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email?: string;
+  vehicleType: "BICYCLE" | "MOTORCYCLE" | "CAR";
+  vehicleDescription?: string;
 }
 
-export const uploadRiderDocument = async ({
-  file,
-  mimeType,
-  fileSize,
-  applicationFolder,
-  documentType,
-}: UploadRiderDocumentParams) => {
-  if (!ALLOWED_FILE_TYPES.includes(mimeType)) {
-    throw new Error("Unsupported document file type");
+interface UploadedFile {
+  buffer: Buffer;
+  mimetype: string;
+  size: number;
+}
+
+interface RiderApplicationFiles {
+  profileImage?: UploadedFile;
+  identityDocument?: UploadedFile;
+  licenseDocument?: UploadedFile;
+  vehicleDocument?: UploadedFile;
+}
+
+export const createRiderApplication = async (
+  data: CreateRiderApplicationData,
+  files: RiderApplicationFiles,
+) => {
+  const phone = data.phone.trim();
+
+  // 1. Check whether a user account already uses this phone.
+  const existingUser = await prisma.user.findUnique({
+    where: { phone },
+  });
+
+  if (existingUser) {
+    throw new Error(
+      "This phone number is already registered to an account.",
+    );
   }
 
-  if (fileSize > MAX_FILE_SIZE) {
-    throw new Error("Document must not exceed 5 MB");
-  }
-
-  const extension =
-    mimeType === "application/pdf"
-      ? "pdf"
-      : mimeType === "image/jpeg"
-        ? "jpg"
-        : "png";
-
-  const filePath =
-    `${applicationFolder}/${documentType}-${randomUUID()}.${extension}`;
-
-  const { data, error } = await supabase.storage
-    .from(env.supabaseRiderBucket)
-    .upload(filePath, file, {
-      contentType: mimeType,
-      upsert: false,
+  // 2. Check whether a rider application already uses this phone.
+  const existingApplication =
+    await prisma.riderApplication.findFirst({
+      where: { phone },
     });
 
-  if (error) {
-    throw new Error(`Document upload failed: ${error.message}`);
+  if (existingApplication) {
+    throw new Error(
+      "A rider application with this phone number already exists.",
+    );
   }
 
-  return data.path;
-};
-
-export const createRiderDocumentSignedUrl = async (
-  filePath: string,
-) => {
-  const { data, error } = await supabase.storage
-    .from(env.supabaseRiderBucket)
-    .createSignedUrl(filePath, 60 * 5);
-
-  if (error) {
-    throw new Error(`Could not access document: ${error.message}`);
+  // 3. Validate required uploaded files.
+  if (!files.profileImage) {
+    throw new Error("Profile image is required.");
   }
 
-  return data.signedUrl;
+  if (!files.identityDocument) {
+    throw new Error("Identity document is required.");
+  }
+
+  const isMotorizedVehicle =
+    data.vehicleType === "MOTORCYCLE" ||
+    data.vehicleType === "CAR";
+
+  if (isMotorizedVehicle && !files.licenseDocument) {
+    throw new Error("Driving license is required.");
+  }
+
+  if (isMotorizedVehicle && !files.vehicleDocument) {
+    throw new Error("Vehicle document is required.");
+  }
+
+  // 4. Generate a unique folder for this application.
+  const applicationFolder = randomUUID();
+  const uploadedPaths: string[] = [];
+
+  const uploadFile = async (
+    file: UploadedFile,
+    documentType: RiderDocumentType,
+  ) => {
+    const path = await uploadRiderDocument({
+      file: file.buffer,
+      mimeType: file.mimetype,
+      fileSize: file.size,
+      applicationFolder,
+      documentType,
+    });
+
+    uploadedPaths.push(path);
+    return path;
+  };
+
+  try {
+    // 5. Upload profile image and documents.
+    const profileImageUrl = await uploadFile(
+      files.profileImage,
+      "profile",
+    );
+
+    const identityDocumentUrl = await uploadFile(
+      files.identityDocument,
+      "identity",
+    );
+
+    const licenseDocumentUrl = files.licenseDocument
+      ? await uploadFile(files.licenseDocument, "license")
+      : null;
+
+    const vehicleDocumentUrl = files.vehicleDocument
+      ? await uploadFile(files.vehicleDocument, "vehicle")
+      : null;
+
+    // 6. Save the application.
+    const application = await prisma.riderApplication.create({
+      data: {
+        firstName: data.firstName.trim(),
+        lastName: data.lastName.trim(),
+        phone,
+        email: data.email?.trim() || null,
+        vehicleType: data.vehicleType,
+        vehicleDescription:
+          data.vehicleDescription?.trim() || null,
+
+        profileImageUrl,
+        identityDocumentUrl,
+        licenseDocumentUrl,
+        vehicleDocumentUrl,
+
+        status: "PENDING",
+      },
+    });
+
+    return application;
+  } catch (error) {
+    // 7. Clean up uploaded files if application creation fails.
+    if (uploadedPaths.length > 0) {
+      const { error: cleanupError } = await import(
+        "../config/supabase.js"
+      ).then(({ default: supabase }) =>
+        supabase.storage
+          .from("Rider-document")
+          .remove(uploadedPaths),
+      );
+
+      if (cleanupError) {
+        console.error(
+          "Failed to clean up rider application files:",
+          cleanupError.message,
+        );
+      }
+    }
+
+    throw error;
+  }
 };

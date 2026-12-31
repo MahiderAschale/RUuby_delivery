@@ -15,6 +15,8 @@ import chapaRoutes from "./routes/chapa.routes.js";
 import orderRoutes from "./routes/order.routes.js";
 import riderRoutes from "./routes/rider.routes.js";
 import deliveryRoutes from "./routes/delivery.routes.js";
+import riderApplicationRoutes from "./routes/rider-application.routes.js";
+
 const app = express();
 
 app.use(helmet()); 
@@ -38,4 +40,6 @@ app.use("/api/v1/payments/chapa",chapaRoutes,);
 app.use("/api/v1/orders", orderRoutes, );
 app.use("/api/v1/riders", riderRoutes,);
 app.use("/api/v1/deliveries",deliveryRoutes,);
+app.use("/api/v1/rider-applications", riderApplicationRoutes);
+
 export default app;
